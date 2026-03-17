@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambio de Idiomas</title>
+    <style>
+        * {
+            margin: 0;
+            box-sizing: border-box;
+        }
+        #capa-superior {
+            background-color: black;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+        }
+        #capa-superior label {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="capa-superior">
+        <label for="selectorIdioma">Idioma: </label>
+        <select id="selectorIdioma" onchange="cambiaIdioma()">
+            <option value="esp" selected>Español</option>
+            <option value="ing">Inglés</option>
+        </select>
+    </div>
+
+    <h1 id="titulo1">
+        Bienvenid@ a Consultoría Bosco
+    </h1>
+
+    <h2 id="titulo2">
+        El lugar donde su empresa empieza a crecer
+    </h2>
+
+    <p id="texto">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+    </p>
+
+    <script>
+        function cambiaIdioma() {
+            let idioma = document.getElementById("selectorIdioma").value;
+
+            let titulo1 = document.getElementById("titulo1");
+            let titulo2 = document.getElementById("titulo2");
+            let texto = document.getElementById("texto");
+
+            if (idioma === "esp") {
+                titulo1.textContent = "Bienvenid@ a Consultoría Bosco";
+                titulo2.textContent = "El lugar donde su empresa empieza a crecer";
+                texto.textContent = "Lorem ipsum dolor sit amet, consectetur adipisicing elit.";
+            } else if (idioma === "ing") {
+                titulo1.textContent = "Welcome to Bosco Consulting";
+                titulo2.textContent = "Where your company starts to grow";
+                texto.textContent = "Lorem ipsum dolor sit amet, consectetur adipisicing elit.";
+            }
+        }
+    </script>
+
+</body>
+</html>
